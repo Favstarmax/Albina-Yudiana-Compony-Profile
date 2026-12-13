@@ -1,0 +1,88 @@
+/* ---------- Top bar ---------- */
+.topbar { display: flex; align-items: center; gap: 24px; position: relative; z-index: 2; }
+.topbar__label { font-size: 14px; font-weight: 500; letter-spacing: .14em; white-space: nowrap; }
+.topbar__line { flex: 1; height: 1px; background: #3a3a3a; transform-origin: left; animation: lineGrow 1.4s var(--ease) both; }
+.topbar__logo { width: 30px; height: 30px; object-fit: contain; }
+.topbar--split { justify-content: space-between; }
+.sec--dark .topbar__line { background: #8C766F; }
+
+/* ---------- Dots (komponen bulat-bulat di bawah tiap section) ---------- */
+.dots {
+  position: absolute; left: 50%; bottom: 44px; translate: -50% 0;
+  display: flex; align-items: center; gap: 27px; z-index: 3;
+}
+.dot {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--tan);
+  transition: scale .4s var(--ease), background .3s;
+  animation: dotWave 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * .18s);
+}
+.dot--lg { width: 65px; height: 65px; background: var(--brown); }
+.dot:hover { scale: 1.22; background: var(--gold); }
+.dot--lg:hover { background: var(--gold); }
+.sec--dark .dot { background: var(--amber); }
+.sec--dark .dot--lg { background: var(--tan); }
+.sec--dark .dot:hover { background: var(--gold); }
+
+/* ---------- Sparkle ---------- */
+.spark {
+  position: absolute; width: var(--s, 20px); aspect-ratio: 1; z-index: 1;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--t, 0s);
+}
+
+/* ---------- Placeholder / media ---------- */
+.media {
+  position: relative; overflow: hidden;
+  background: var(--tan);
+  border: 1.5px dashed var(--line);
+  display: grid; place-items: center;
+}
+.media::before {
+  content: attr(data-label);
+  font-size: 13px; font-weight: 600; letter-spacing: .16em; color: var(--mute);
+  text-align: center; padding: 12px;
+}
+.media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Toggle ---------- */
+.toggle {
+  position: relative; align-self: center;
+  display: inline-flex; padding: 6px; margin-top: 22px;
+  background: var(--sand); border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(62, 39, 35, .10);
+}
+.toggle button {
+  position: relative; z-index: 1;
+  padding: 12px 32px; border-radius: 999px;
+  font-size: 15px; font-weight: 600; letter-spacing: .04em; color: var(--mute);
+  transition: color .35s;
+}
+.toggle button[aria-selected="true"] { color: var(--cream); }
+.toggle button:not([aria-selected="true"]):hover { color: var(--brown); }
+.toggle__pill {
+  position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0;
+  width: 0; border-radius: 999px; background: var(--brown);
+  transition: translate .5s var(--ease), width .5s var(--ease);
+}
+
+/* ---------- Tombol kembali & chips ---------- */
+.btn-back {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 22px; border-radius: 999px;
+  background: var(--brown); color: var(--cream);
+  font-size: 14px; font-weight: 600;
+  transition: gap .3s var(--ease), background .3s;
+}
+.btn-back:hover { gap: 16px; background: #5a3b35; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 18px; border-radius: 999px;
+  background: var(--tan); font-size: 14px; font-weight: 500;
+  transition: translate .3s var(--ease), background .3s, color .3s;
+}
+.chip:hover { translate: 0 -4px; background: var(--brown); color: var(--cream); }

@@ -1,0 +1,52 @@
+:root {
+  --cream: #F6F0E6;
+  --sand: #EBDDCB;
+  --tan: #E0CDB0;
+  --line: #BFB099;
+  --brown: #3E2723;
+  --brown-2: #4C342F;
+  --gold: #EDB200;
+  --amber: #E29B2B;
+  --ink: #141414;
+  --mute: #6B6459;
+
+  --ff-display: 'Anton', sans-serif;
+  --ff-serif: 'Instrument Serif', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-classic: 'Jacques Francois', serif;
+  --ff-script: 'Mrs Saint Delafield', cursive;
+
+  --pad: clamp(20px, 4.4vw, 64px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.lock { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
+ul { list-style: none; }
+
+.sec {
+  position: relative;
+  min-height: 100vh;
+  padding: var(--pad) var(--pad) 150px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sec--dark { background: var(--brown); color: var(--cream); }
+
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 300;
+  width: 100%; height: 3px; background: var(--gold);
+  transform-origin: 0 50%; scale: 0 1;
+}
